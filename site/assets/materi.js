@@ -333,6 +333,44 @@
         }
     });
 
+    // ---------- QR alamat situs (slide pembuka) ----------
+    // Dibuat dari alamat yang sedang dibuka, jadi selalu cocok dengan situs Netlify.
+    (function () {
+        var box = document.getElementById('site-qr');
+        var holder = document.getElementById('site-qr-code');
+        if (!box || !holder || typeof window.qrcode !== 'function' || !/^https?:$/.test(location.protocol)) return;
+        var url = location.origin + '/';
+        var qr = window.qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        var n = qr.getModuleCount();
+        var q = 4; // zona tenang
+        var d = '';
+        for (var r = 0; r < n; r++) {
+            for (var c = 0; c < n; c++) {
+                if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+            }
+        }
+        var NS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', (-q) + ' ' + (-q) + ' ' + (n + q * 2) + ' ' + (n + q * 2));
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'Kode QR menuju ' + url);
+        svg.setAttribute('shape-rendering', 'crispEdges');
+        var bg = document.createElementNS(NS, 'rect');
+        bg.setAttribute('x', -q); bg.setAttribute('y', -q);
+        bg.setAttribute('width', n + q * 2); bg.setAttribute('height', n + q * 2);
+        bg.setAttribute('fill', '#fff');
+        var path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', '#0f172a');
+        svg.appendChild(bg);
+        svg.appendChild(path);
+        holder.appendChild(svg);
+        document.getElementById('site-qr-host').textContent = location.host;
+        box.hidden = false;
+    })();
+
     // ---------- Mulai ----------
     syncFs();
     go(fromHash(), { silent: true });
