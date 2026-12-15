@@ -340,6 +340,84 @@
     margin-top: 0.6em;
 }
 
+/* Identitas pemateri di slide pembuka */
+.presenter {
+    margin-top: 0.8em;
+    padding: 0.7em 1em;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    background: var(--card);
+    max-width: 46em;
+}
+
+.slide .presenter + * {
+    margin-top: 1em;
+}
+
+.presenter p + p {
+    margin-top: 0.15em;
+}
+
+.presenter-name {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    font-size: 1.15em;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.presenter-role {
+    color: var(--ink-2);
+}
+
+.presenter-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1.2em;
+    margin: 0.45em 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85em;
+}
+
+.slide .presenter-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.presenter-links .icon {
+    font-size: 1.15em;
+}
+
+@container (max-height: 480px) {
+    .s-title .hint {
+        display: none;
+    }
+
+    .presenter {
+        margin-top: 0.5em;
+        padding: 0.45em 0.9em;
+    }
+
+    .presenter-links {
+        margin-top: 0.2em;
+    }
+
+    /* Nama dan jabatan satu baris */
+    .presenter-name {
+        display: inline-flex;
+        margin-right: 0.6em;
+    }
+
+    .presenter-role {
+        display: inline;
+    }
+}
+
 .agenda {
     display: grid;
     gap: 0.5em;
