@@ -127,6 +127,15 @@
                 </div>
 
                 <div class="field-group">
+                    <label for="storyboard" class="field-label">Link storyboard <span class="req" aria-hidden="true">*</span></label>
+                    <div class="input-action">
+                        <input id="storyboard" name="storyboard" type="url" inputmode="url" class="field" maxlength="500" required placeholder="https://..." aria-describedby="storyboard-help">
+                        <a id="storyboard-test" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span class="icon" aria-hidden="true">open_in_new</span>Cek link</a>
+                    </div>
+                    <p id="storyboard-help" class="field-help">Storyboard dari <a href="assets/template-storyboard-smk.pdf" download="Template Storyboard - SMK.pdf">template SMK</a> yang sudah diisi, di Google Docs, Google Drive, atau Canva. Atur aksesnya ke <strong>Siapa saja yang memiliki link dapat melihat</strong>. Storyboard hanya dilihat pemateri, tidak tampil di galeri.</p>
+                </div>
+
+                <div class="field-group">
                     <label for="deskripsi" class="field-label">Deskripsi singkat <span class="optional">(opsional)</span></label>
                     <textarea id="deskripsi" name="deskripsi" class="field" maxlength="500" rows="3" aria-describedby="deskripsi-count" placeholder="Tujuan pembelajaran atau cara memakai MPI ini."></textarea>
                     <p id="deskripsi-count" class="field-help counter">0 / 500</p>

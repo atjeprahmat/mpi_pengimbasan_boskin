@@ -9,6 +9,8 @@
     const form = $('form');
     const REMEMBER = ['code', 'nama', 'sekolah'];
     const STORE = 'kirim-mpi-v1';
+    const HTTPS = /^https:\/\/[^\s/$.?#][^\s]*$/i;
+    const LINKS = ['url', 'storyboard'];
 
     const RULES = {
         code: { label: 'Kode akses', check: (v) => v.length >= 4 || 'Kode akses wajib diisi.' },
@@ -20,7 +22,11 @@
         jenis: { label: 'Jenis MPI', check: (v) => !!v || 'Pilih jenis MPI.' },
         url: {
             label: 'Link MPI',
-            check: (v) => (!v ? 'Link MPI wajib diisi.' : /^https:\/\/[^\s/$.?#][^\s]*$/i.test(v) || 'Link harus diawali https:// (salin dari address bar browser).'),
+            check: (v) => (!v ? 'Link MPI wajib diisi.' : HTTPS.test(v) || 'Link harus diawali https:// (salin dari address bar browser).'),
+        },
+        storyboard: {
+            label: 'Link storyboard',
+            check: (v) => (!v ? 'Link storyboard wajib diisi.' : HTTPS.test(v) || 'Link storyboard harus diawali https:// (salin dari tombol Bagikan).'),
         },
     };
 
@@ -86,7 +92,7 @@
         $('summary').hidden = true;
 
         const data = {};
-        ['nama', 'sekolah', 'judul', 'mapel', 'kelas', 'jenis', 'url', 'deskripsi'].forEach((k) => (data[k] = value(k)));
+        ['nama', 'sekolah', 'judul', 'mapel', 'kelas', 'jenis', 'url', 'storyboard', 'deskripsi'].forEach((k) => (data[k] = value(k)));
 
         $('submit').disabled = true;
         $('submit-text').textContent = 'Mengirim…';
@@ -109,7 +115,7 @@
     }
 
     function again() {
-        ['judul', 'mapel', 'url', 'deskripsi'].forEach((k) => (form.elements[k].value = ''));
+        ['judul', 'mapel', 'url', 'storyboard', 'deskripsi'].forEach((k) => (form.elements[k].value = ''));
         form.querySelectorAll('input[type=radio]').forEach((r) => (r.checked = false));
         updateUrlTest();
         updateCounter();
@@ -120,13 +126,15 @@
 
     /** Tempelan tanpa awalan (mis. "www.canva.com/...") otomatis diberi https://. */
     function normalizeUrl() {
-        const field = form.elements.url;
-        const v = field.value.trim();
-        if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v) && /^[^\s/]+\.[^\s/]{2,}/.test(v)) {
-            field.value = 'https://' + v.replace(/^\/+/, '');
-        } else if (v !== field.value) {
-            field.value = v;
-        }
+        LINKS.forEach((name) => {
+            const field = form.elements[name];
+            const v = field.value.trim();
+            if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v) && /^[^\s/]+\.[^\s/]{2,}/.test(v)) {
+                field.value = 'https://' + v.replace(/^\/+/, '');
+            } else if (v !== field.value) {
+                field.value = v;
+            }
+        });
         updateUrlTest();
     }
 
@@ -137,17 +145,19 @@
         $('url-warn').hidden = !EDIT_LINKS.test(value('url'));
     }
 
+    /** Tombol "Cek link" aktif hanya bila link valid. */
     function updateUrlTest() {
         updateUrlWarning();
-        const ok = RULES.url.check(value('url')) === true;
-        const link = $('url-test');
-        if (ok) {
-            link.href = value('url');
-            link.removeAttribute('aria-disabled');
-        } else {
-            link.removeAttribute('href');
-            link.setAttribute('aria-disabled', 'true');
-        }
+        LINKS.forEach((name) => {
+            const link = $(name + '-test');
+            if (RULES[name].check(value(name)) === true) {
+                link.href = value(name);
+                link.removeAttribute('aria-disabled');
+            } else {
+                link.removeAttribute('href');
+                link.setAttribute('aria-disabled', 'true');
+            }
+        });
     }
 
     function updateCounter() {
@@ -180,9 +190,11 @@
             });
         });
         form.elements.code.addEventListener('input', (e) => (e.target.value = e.target.value.toUpperCase()));
-        form.elements.url.addEventListener('input', updateUrlTest);
-        // Normalisasi dulu, baru validasi saat kolom ditinggalkan / form dikirim.
-        form.elements.url.addEventListener('blur', normalizeUrl, true);
+        LINKS.forEach((name) => {
+            form.elements[name].addEventListener('input', updateUrlTest);
+            // Normalisasi dulu, baru validasi saat kolom ditinggalkan / form dikirim.
+            form.elements[name].addEventListener('blur', normalizeUrl, true);
+        });
         form.addEventListener('submit', normalizeUrl, true);
         form.elements.deskripsi.addEventListener('input', updateCounter);
         form.addEventListener('submit', submit);

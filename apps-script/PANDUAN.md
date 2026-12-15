@@ -55,5 +55,6 @@ Cek cepat: buka URL `/exec` tadi di browser. Kalau muncul `{"ok":true,"items":[]
 | jenis | Interaktif, Lab Maya, atau Gim Edukasi |
 | judul, deskripsi, url | Data karya |
 | status | menunggu, disetujui, atau ditolak |
+| storyboard | Link storyboard yang diisi peserta (hanya terlihat di halaman admin) |
 
 Status bisa diubah dari halaman admin website, atau langsung di Spreadsheet bila perlu.

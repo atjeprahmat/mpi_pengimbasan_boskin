@@ -20,7 +20,8 @@
 
 const SPREADSHEET_ID = '1CVYfgTVvDQIIp6XTAWTOnCCILDc9sRh7aaa2QFM1fWg';
 const SHEET = 'Karya';
-const HEADERS = ['id', 'waktu', 'nama', 'sekolah', 'mapel', 'kelas', 'jenis', 'judul', 'deskripsi', 'url', 'status'];
+// Kolom baru selalu ditambahkan di kanan agar data lama tidak bergeser.
+const HEADERS = ['id', 'waktu', 'nama', 'sekolah', 'mapel', 'kelas', 'jenis', 'judul', 'deskripsi', 'url', 'status', 'storyboard'];
 const STATUS = ['menunggu', 'disetujui', 'ditolak'];
 const KELAS = ['X', 'XI', 'XII', 'Semua'];
 const JENIS = ['Interaktif', 'Lab Maya', 'Gim Edukasi'];
@@ -43,7 +44,7 @@ function setupSheet() {
   const sheet = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#efefff');
   sheet.setFrozenRows(1);
-  sheet.getRange('A:K').setNumberFormat('@'); // simpan sebagai teks apa adanya
+  sheet.getRange('A:L').setNumberFormat('@'); // simpan sebagai teks apa adanya
   props_().getProperty('SECRET') || props_().setProperty('SECRET', Utilities.getUuid() + Utilities.getUuid());
   SpreadsheetApp.getUi().alert('Sheet "' + SHEET + '" siap. Lanjutkan ke menu 2 dan 3.');
 }
@@ -133,10 +134,12 @@ function submit_(body) {
     deskripsi: text_(d.deskripsi, 'Deskripsi', 500, true),
     url: url_(d.url),
     status: 'menunggu',
+    storyboard: storyboard_(d.storyboard),
   };
 
   withLock_(function () {
     const sheet = sheet_();
+    ensureHeaders_(sheet);
     const urls = sheet.getLastRow() > 1 ? sheet.getRange(2, 10, sheet.getLastRow() - 1, 1).getValues() : [];
     if (urls.some(function (u) { return u[0] === row.url; })) fail_('Link MPI ini sudah pernah dikirim.');
     sheet.appendRow(HEADERS.map(function (h) { return row[h]; }));
@@ -226,10 +229,25 @@ function oneOf_(value, list, label) {
   return value;
 }
 
-function url_(value) {
+function url_(value, label) {
   const s = String(value || '').trim();
-  if (!/^https:\/\/[^\s/$.?#][^\s]*$/i.test(s) || s.length > 500) fail_('Link MPI harus diawali https:// dan bisa dibuka publik.');
+  if (!/^https:\/\/[^\s/$.?#][^\s]*$/i.test(s) || s.length > 500) fail_((label || 'Link MPI') + ' harus diawali https:// dan bisa dibuka publik.');
   return s;
+}
+
+/** Form lama (halaman dibuka sebelum diperbarui) tidak punya kolom ini: minta muat ulang. */
+function storyboard_(value) {
+  if (!String(value || '').trim()) fail_('Link storyboard wajib diisi. Muat ulang (refresh) halaman Kirim Karya, lalu isi kolom Link storyboard.');
+  return url_(value, 'Link storyboard');
+}
+
+/** Sheet lama belum punya judul kolom baru: tambahkan tanpa mengubah data. */
+function ensureHeaders_(sheet) {
+  const head = sheet.getRange(1, 1, 1, HEADERS.length);
+  const now = head.getValues()[0];
+  if (now.join('|') === HEADERS.join('|')) return;
+  head.setValues([HEADERS]).setFontWeight('bold').setBackground('#efefff');
+  sheet.getRange(1, HEADERS.length, sheet.getMaxRows(), 1).setNumberFormat('@');
 }
 
 function withLock_(fn) {

@@ -129,6 +129,7 @@
     function row(item) {
         const jenis = JENIS[item.jenis] || JENIS.Interaktif;
         const url = safeUrl(item.url);
+        const storyboard = safeUrl(item.storyboard);
         const when = item.waktu ? new Date(item.waktu) : null;
         const actions = [];
         if (item.status !== 'disetujui') actions.push(actionButton(item, 'disetujui', 'Setujui', 'check_circle', 'btn-success'));
@@ -144,7 +145,10 @@
                 el('h3', { text: item.judul }),
                 el('p', { class: 'admin-meta' }, [el('strong', { text: item.nama }), ' · ' + item.sekolah + ' · ' + item.mapel + ' · ' + kelasLabel(item.kelas)]),
                 item.deskripsi ? el('p', { class: 'admin-desc', text: item.deskripsi }) : null,
-                url ? el('a', { class: 'admin-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, [icon('open_in_new'), url]) : el('p', { class: 'field-error', text: 'Link tidak valid' }),
+                url ? el('a', { class: 'admin-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, [icon('open_in_new'), el('span', { class: 'admin-link-label', text: 'MPI' }), url]) : el('p', { class: 'field-error', text: 'Link tidak valid' }),
+                storyboard
+                    ? el('a', { class: 'admin-link', href: storyboard, target: '_blank', rel: 'noopener noreferrer' }, [icon('open_in_new'), el('span', { class: 'admin-link-label', text: 'Storyboard' }), storyboard])
+                    : el('p', { class: 'admin-missing' }, [icon('info'), 'Storyboard belum dilampirkan']),
                 when ? el('p', { class: 'admin-time', text: 'Dikirim ' + when.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) }) : null,
             ]),
             el('div', { class: 'admin-actions' }, actions),

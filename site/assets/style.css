@@ -1571,6 +1571,32 @@ select.field {
     font-size: 16px;
 }
 
+.admin-link-label {
+    flex: none;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.admin-missing {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--warning-soft);
+    color: var(--warning-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.admin-missing .icon {
+    font-size: 16px;
+}
+
 .admin-time {
     font-size: 0.75rem;
     color: var(--ink-3);

@@ -27,7 +27,7 @@
     ].map(function (r, i) {
         return {
             id: 'contoh' + i, waktu: '', judul: r[0], mapel: r[1], kelas: r[2], jenis: r[3], deskripsi: r[4],
-            nama: 'Guru Contoh ' + String.fromCharCode(65 + i), sekolah: 'SMK Contoh ' + ((i % 3) + 1), url: 'https://example.com/',
+            nama: 'Guru Contoh ' + String.fromCharCode(65 + i), sekolah: 'SMK Contoh ' + ((i % 3) + 1), url: 'https://example.com/', storyboard: 'https://example.com/storyboard',
         };
     });
 
