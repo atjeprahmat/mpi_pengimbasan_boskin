@@ -66,9 +66,9 @@
                         <ol class="agenda">
                             <li><button type="button" data-go-bab="1"><span class="num">1</span><span>Paradigma Pembelajaran &amp; Perangkat Digital</span></button></li>
                             <li><button type="button" data-go-bab="2"><span class="num">2</span><span>Fitur &amp; Pengoperasian PID</span></button></li>
-                            <li><button type="button" data-go-bab="3"><span class="num">3</span><span>Perancangan MPI: Storyboard &amp; Media</span></button></li>
-                            <li><button type="button" data-go-bab="4"><span class="num">4</span><span>Ruang Murid di Rumah Pendidikan</span></button></li>
-                            <li><button type="button" data-go-bab="5"><span class="num">5</span><span>Berpikir Komputasional, Koding &amp; KA</span></button></li>
+                            <li><button type="button" data-go-bab="3"><span class="num">3</span><span>Ruang Murid di Rumah Pendidikan</span></button></li>
+                            <li><button type="button" data-go-bab="4"><span class="num">4</span><span>Berpikir Komputasional, Koding &amp; KA</span></button></li>
+                            <li><button type="button" data-go-bab="5"><span class="num">5</span><span>Perancangan MPI: Storyboard &amp; Media</span></button></li>
                         </ol>
                         <p class="hint"><span class="icon" aria-hidden="true">swipe</span>Geser layar, tekan tombol panah, atau gunakan tombol di bawah untuk berpindah slide.</p>
                     </div>
@@ -82,9 +82,9 @@
                             <li><span class="rt">5′</span><span>Pembuka</span></li>
                             <li data-bab="1"><span class="rt">12′</span><span>Bab 1 · Paradigma pembelajaran</span></li>
                             <li data-bab="2"><span class="rt">15′</span><span>Bab 2 · Praktik PID</span></li>
-                            <li data-bab="3"><span class="rt">15′</span><span>Bab 3 · Rancang MPI &amp; Netlify</span></li>
-                            <li data-bab="4"><span class="rt">10′</span><span>Bab 4 · Ruang Murid</span></li>
-                            <li data-bab="5"><span class="rt">18′</span><span>Bab 5 · Koding, KA &amp; prompt MPI</span></li>
+                            <li data-bab="3"><span class="rt">10′</span><span>Bab 3 · Ruang Murid</span></li>
+                            <li data-bab="4"><span class="rt">10′</span><span>Bab 4 · Koding &amp; KA</span></li>
+                            <li data-bab="5"><span class="rt">23′</span><span>Bab 5 · Storyboard, prompt MPI &amp; Netlify</span></li>
                             <li class="rundown-main" data-bab="5"><span class="rt">40′</span><span><strong>Praktik inti:</strong> buat MPI → Netlify → galeri</span></li>
                             <li><span class="rt">5′</span><span>Penutup</span></li>
                         </ol>
@@ -339,139 +339,10 @@
                 </section>
 
                 <!-- ================= BAB 3 ================= -->
-                <section class="slide s-cover" data-bab="3" data-title="Perancangan MPI">
+                <section class="slide s-cover" data-bab="3" data-title="Ruang Murid">
                     <div class="slide-inner">
                         <span class="cover-num" aria-hidden="true">03</span>
                         <p class="cover-kicker">Bab 3</p>
-                        <h2>Perancangan Media Pembelajaran Interaktif (MPI)</h2>
-                        <ul class="goals">
-                            <li>Menerapkan prinsip desain multimedia</li>
-                            <li>Menyusun storyboard MPI</li>
-                            <li>Mempublikasikan MPI ke Netlify</li>
-                        </ul>
-                    </div>
-                </section>
-
-                <section class="slide" data-bab="3" data-title="Apa itu MPI?">
-                    <div class="slide-inner">
-                        <h2>MPI: murid <em>berinteraksi</em>, bukan hanya menonton</h2>
-                        <p class="lead">Murid memilih, mencoba, menjawab, dan langsung mendapat umpan balik.</p>
-                        <div class="cards c3">
-                            <article class="tile jenis-interaktif"><span class="tile-ic"><span class="icon" aria-hidden="true">touch_app</span></span><h3>Interaktif</h3><p>Materi bertahap dengan navigasi, animasi, dan kuis singkat.</p></article>
-                            <article class="tile jenis-labmaya"><span class="tile-ic"><span class="icon" aria-hidden="true">science</span></span><h3>Lab Maya</h3><p>Simulasi praktik atau eksperimen yang aman diulang.</p></article>
-                            <article class="tile jenis-gim"><span class="tile-ic"><span class="icon" aria-hidden="true">sports_esports</span></span><h3>Gim Edukasi</h3><p>Tantangan, skor, dan level untuk melatih pemahaman.</p></article>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="slide" data-bab="3" data-title="Alur ADDIE">
-                    <div class="slide-inner">
-                        <h2>Alur pengembangan: ADDIE</h2>
-                        <ol class="steps">
-                            <li><strong>Analisis</strong><span>Tujuan pembelajaran, karakter murid, perangkat yang tersedia</span></li>
-                            <li><strong>Desain</strong><span>Alur materi &amp; storyboard</span></li>
-                            <li><strong>Pengembangan</strong><span>Produksi media sesuai storyboard</span></li>
-                            <li><strong>Implementasi</strong><span>Uji coba di kelas</span></li>
-                            <li><strong>Evaluasi</strong><span>Umpan balik murid, lalu revisi</span></li>
-                        </ol>
-                    </div>
-                </section>
-
-                <section class="slide" data-bab="3" data-title="Prinsip desain multimedia">
-                    <div class="slide-inner">
-                        <h2>Prinsip desain multimedia (Mayer)</h2>
-                        <div class="cards c3">
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">cleaning_services</span></span><h3>Koherensi</h3><p>Buang hiasan, musik, dan teks yang tidak mendukung tujuan.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">highlight</span></span><h3>Penandaan</h3><p>Tonjolkan bagian penting dengan warna, panah, atau huruf tebal.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">view_agenda</span></span><h3>Segmentasi</h3><p>Pecah materi menjadi bagian kecil. Murid yang mengatur tempo.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">join_inner</span></span><h3>Kedekatan</h3><p>Letakkan teks tepat di dekat gambar yang dijelaskannya.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">record_voice_over</span></span><h3>Modalitas</h3><p>Gambar + narasi suara lebih efektif daripada gambar + teks panjang.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">chat</span></span><h3>Personalisasi</h3><p>Gunakan bahasa percakapan yang menyapa murid.</p></article>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="slide" data-bab="3" data-title="Storyboard">
-                    <div class="slide-inner">
-                        <div class="sp-head">
-                            <h2>Storyboard: peta sebelum membangun</h2>
-                            <a class="btn btn-secondary" href="assets/template-storyboard-smk.pdf" download="Template Storyboard - SMK.pdf"><span class="icon" aria-hidden="true">download</span>Unduh template</a>
-                        </div>
-                        <p class="lead">Pakai template storyboard SMK: <strong>identitas</strong>, lalu tiap <strong>scene</strong> berisi Visual, Audio, dan Interaktif. Contoh: <em>Simulasi Hukum Ohm</em>.</p>
-                        <dl class="sb-id"><div><dt>Jenjang</dt><dd>SMK</dd></div><div><dt>Fase</dt><dd>E</dd></div><div><dt>Mapel / Elemen</dt><dd>IPAS – Kelistrikan</dd></div><div><dt>Unit / Sub elemen</dt><dd>Hukum Ohm</dd></div><div><dt>Konsentrasi</dt><dd>Teknik Elektronika</dd></div></dl>
-                        <div class="sb-wrap" tabindex="0" role="region" aria-label="Contoh storyboard Hukum Ohm, dapat digulir"><table class="sb sb-4"><thead><tr><th scope="col">Scene</th><th scope="col">Visual</th><th scope="col">Audio</th><th scope="col">Interaktif</th></tr></thead><tbody><tr><th scope="row">1. Pembuka</th><td>Judul + ilustrasi lampu redup</td><td>Narasi: “Mengapa lampu bisa redup?”</td><td>Tombol Mulai</td></tr><tr><th scope="row">2. Konsep</th><td>Diagram rangkaian, rumus V = I × R</td><td>Narasi penjelasan singkat</td><td>Geser slider tegangan; arus &amp; nyala lampu berubah</td></tr><tr><th scope="row">3. Latihan</th><td>3 soal kasus bengkel</td><td>Efek suara benar/salah</td><td>Ketuk jawaban; umpan balik + alasan</td></tr><tr><th scope="row">4. Refleksi</th><td>Ringkasan + skor</td><td>Narasi penutup</td><td>Tombol Ulangi / Selesai</td></tr></tbody></table></div>
-                    </div>
-                </section>
-
-                <section class="slide" data-bab="3" data-title="Alat pembuat MPI">
-                    <div class="slide-inner">
-                        <h2>Alat untuk membuat MPI</h2>
-                        <div class="cards c4 tools">
-                            <a class="tile" href="https://www.canva.com" target="_blank" rel="noopener"><h3>Canva</h3><p>Presentasi &amp; materi interaktif, banyak templat.</p></a>
-                            <a class="tile" href="https://genially.com" target="_blank" rel="noopener"><h3>Genially</h3><p>Konten interaktif, escape room, dan infografik.</p></a>
-                            <a class="tile" href="https://wordwall.net" target="_blank" rel="noopener"><h3>Wordwall</h3><p>Gim kuis cepat: roda acak, mencocokkan, dan lainnya.</p></a>
-                            <a class="tile" href="https://wayground.com" target="_blank" rel="noopener"><h3>Wayground</h3><p>Kuis &amp; pelajaran interaktif (dulu Quizizz).</p></a>
-                            <a class="tile" href="https://phet.colorado.edu/in/" target="_blank" rel="noopener"><h3>PhET</h3><p>Simulasi lab maya sains &amp; matematika siap pakai.</p></a>
-                            <a class="tile" href="https://scratch.mit.edu" target="_blank" rel="noopener"><h3>Scratch</h3><p>Gim &amp; animasi dengan koding blok.</p></a>
-                            <a class="tile" href="https://sites.google.com" target="_blank" rel="noopener"><h3>Google Sites</h3><p>Wadah yang menyatukan materi, video, dan kuis.</p></a>
-                            <article class="tile tile-ai"><h3>KA → HTML</h3><p>Minta Claude, Gemini, atau ChatGPT membuat halaman interaktif (lihat Bab 5).</p></article>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="slide" data-bab="3" data-title="Publikasi MPI">
-                    <div class="slide-inner split">
-                        <div>
-                            <h2>Publikasikan MPI Anda</h2>
-                            <ul class="list">
-                                <li><strong>Canva, Genially, Wordwall</strong>: buat tautan bagikan dengan akses <em>siapa saja yang memiliki tautan</em>.</li>
-                                <li><strong>File HTML</strong>: unggah folder ke <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a> dan Anda langsung mendapat alamat <code>https://</code>.</li>
-                                <li>Salin tautan, lalu kirim ke galeri.</li>
-                            </ul>
-                        </div>
-                        <div class="checklist">
-                            <h3>Cek sebelum mengirim</h3>
-                            <ul>
-                                <li><span class="icon" aria-hidden="true">check_circle</span><span>Tautan diawali <code>https://</code></span></li>
-                                <li><span class="icon" aria-hidden="true">check_circle</span>Bisa dibuka tanpa login</li>
-                                <li><span class="icon" aria-hidden="true">check_circle</span>Rapi di HP dan di PID</li>
-                                <li><span class="icon" aria-hidden="true">check_circle</span>Teks bebas salah ketik</li>
-                                <li><span class="icon" aria-hidden="true">check_circle</span>Sumber gambar dicantumkan</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="slide" data-bab="3" data-title="Deploy ke Netlify">
-                    <div class="slide-inner split">
-                        <div>
-                            <h2>Deploy MPI ke Netlify dalam 2 menit</h2>
-                            <ol class="numbered">
-                                <li>Simpan MPI sebagai <code>index.html</code> di <strong>satu folder</strong>, bersama gambar &amp; file pendukungnya.</li>
-                                <li>Buka <strong>app.netlify.com/drop</strong>, lalu <strong>masuk</strong> dengan akun Google.</li>
-                                <li><strong>Seret folder</strong> ke kotak unggah.</li>
-                                <li>Muncul alamat <code>https://….netlify.app</code>. <strong>Buka &amp; uji</strong>.</li>
-                                <li>Salin alamatnya, lalu <strong>kirim ke galeri</strong>.</li>
-                            </ol>
-                        </div>
-                        <div class="checklist">
-                            <h3>Perlu diingat</h3>
-                            <ul>
-                                <li><span class="icon" aria-hidden="true">info</span><span><strong>Masuk akun dulu</strong>. Unggahan tanpa akun bisa terhapus otomatis.</span></li>
-                                <li><span class="icon" aria-hidden="true">check_circle</span><span>Ganti nama: <em>Site configuration → Change site name</em>.</span></li>
-                                <li><span class="icon" aria-hidden="true">check_circle</span><span>Memperbarui: tab <em>Deploys</em>, seret folder lagi. Alamat tetap sama.</span></li>
-                            </ul>
-                            <a class="btn btn-primary" href="https://app.netlify.com/drop" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">open_in_new</span>Buka Netlify Drop</a>
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- ================= BAB 4 ================= -->
-                <section class="slide s-cover" data-bab="4" data-title="Ruang Murid">
-                    <div class="slide-inner">
-                        <span class="cover-num" aria-hidden="true">04</span>
-                        <p class="cover-kicker">Bab 4</p>
                         <h2>Pemanfaatan Ruang Murid di Rumah Pendidikan</h2>
                         <ul class="goals">
                             <li>Mengenal Rumah Pendidikan dan Ruang Murid</li>
@@ -481,7 +352,7 @@
                     </div>
                 </section>
 
-                <section class="slide" data-bab="4" data-title="Mengenal Rumah Pendidikan">
+                <section class="slide" data-bab="3" data-title="Mengenal Rumah Pendidikan">
                     <div class="slide-inner split">
                         <div>
                             <h2>Mengenal Rumah Pendidikan</h2>
@@ -500,7 +371,7 @@
                     </div>
                 </section>
 
-                <section class="slide" data-bab="4" data-title="Mengapa Ruang Murid?">
+                <section class="slide" data-bab="3" data-title="Mengapa Ruang Murid?">
                     <div class="slide-inner">
                         <h2>Mengapa guru perlu memanfaatkan Ruang Murid?</h2>
                         <div class="cards c2">
@@ -512,7 +383,7 @@
                     </div>
                 </section>
 
-                <section class="slide s-activity" data-bab="4" data-title="Eksplorasi Ruang Murid">
+                <section class="slide s-activity" data-bab="3" data-title="Eksplorasi Ruang Murid">
                     <div class="slide-inner split">
                         <div>
                             <span class="badge-time"><span class="icon" aria-hidden="true">timer</span>5 menit</span>
@@ -535,7 +406,7 @@
                     </div>
                 </section>
 
-                <section class="slide" data-bab="4" data-title="Integrasi ke pembelajaran">
+                <section class="slide" data-bab="3" data-title="Integrasi ke pembelajaran">
                     <div class="slide-inner">
                         <h2>Integrasi ke dalam pembelajaran</h2>
                         <ol class="steps">
@@ -548,21 +419,21 @@
                     </div>
                 </section>
 
-                <!-- ================= BAB 5 ================= -->
-                <section class="slide s-cover" data-bab="5" data-title="Berpikir Komputasional, Koding &amp; KA">
+                <!-- ================= BAB 4 ================= -->
+                <section class="slide s-cover" data-bab="4" data-title="Berpikir Komputasional, Koding &amp; KA">
                     <div class="slide-inner">
-                        <span class="cover-num" aria-hidden="true">05</span>
-                        <p class="cover-kicker">Bab 5</p>
+                        <span class="cover-num" aria-hidden="true">04</span>
+                        <p class="cover-kicker">Bab 4</p>
                         <h2>Berpikir Komputasional, Koding &amp; Kecerdasan Artifisial untuk Pembelajaran</h2>
                         <ul class="goals">
                             <li>Menerapkan empat pilar berpikir komputasional</li>
                             <li>Mengeksplorasi aneka aplikasi KA</li>
-                            <li>Membuat MPI dengan bantuan KA, lalu mengirimnya ke galeri</li>
+                            <li>Menyusun prompt dengan formula yang tepat</li>
                         </ul>
                     </div>
                 </section>
 
-                <section class="slide" data-bab="5" data-title="Empat pilar berpikir komputasional">
+                <section class="slide" data-bab="4" data-title="Empat pilar berpikir komputasional">
                     <div class="slide-inner">
                         <h2>Empat pilar berpikir komputasional</h2>
                         <p class="lead">Contoh kasus: <em>motor tidak mau menyala</em>.</p>
@@ -575,7 +446,7 @@
                     </div>
                 </section>
 
-                <section class="slide" data-bab="5" data-title="Koding &amp; KA di sekolah">
+                <section class="slide" data-bab="4" data-title="Koding &amp; KA di sekolah">
                     <div class="slide-inner split">
                         <div>
                             <h2>Koding &amp; KA di sekolah</h2>
@@ -589,7 +460,7 @@
                     </div>
                 </section>
 
-                <section class="slide" data-bab="5" data-title="Eksplorasi aneka KA">
+                <section class="slide" data-bab="4" data-title="Eksplorasi aneka KA">
                     <div class="slide-inner">
                         <h2>Eksplorasi aneka kecerdasan artifisial</h2>
                         <div class="cards c3 tools">
@@ -604,7 +475,7 @@
                     </div>
                 </section>
 
-                <section class="slide" data-bab="5" data-title="Formula prompt">
+                <section class="slide" data-bab="4" data-title="Formula prompt">
                     <div class="slide-inner">
                         <h2>Formula prompt: <em>Peran · Konteks · Tugas · Format · Batasan</em></h2>
                         <div class="prompt">
@@ -618,6 +489,85 @@
                             <li><span class="sw k-format"></span>Format</li>
                             <li><span class="sw k-batas"></span>Batasan</li>
                         </ul>
+                    </div>
+                </section>
+
+                <section class="slide" data-bab="4" data-title="Etika &amp; keamanan KA">
+                    <div class="slide-inner">
+                        <h2>Etika &amp; keamanan memakai KA</h2>
+                        <div class="cards c3">
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">fact_check</span></span><h3>Verifikasi</h3><p>KA bisa keliru atau mengarang fakta. Periksa isi sebelum dipakai.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">lock</span></span><h3>Jaga privasi</h3><p>Jangan masukkan data pribadi murid: nama, NISN, nilai, atau foto.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">visibility</span></span><h3>Transparan</h3><p>Sampaikan bila materi dibuat dengan bantuan KA.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">assignment_turned_in</span></span><h3>Integritas akademik</h3><p>Rancang tugas yang menilai proses dan refleksi, bukan hanya produk akhir.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">person_check</span></span><h3>Guru tetap memutuskan</h3><p>KA membantu, tetapi penilaian dan keputusan pedagogis tetap di tangan guru.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">eco</span></span><h3>Secukupnya</h3><p>Gunakan KA bila benar-benar menghemat waktu atau meningkatkan mutu.</p></article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= BAB 5 ================= -->
+                <section class="slide s-cover" data-bab="5" data-title="Perancangan MPI">
+                    <div class="slide-inner">
+                        <span class="cover-num" aria-hidden="true">05</span>
+                        <p class="cover-kicker">Bab 5</p>
+                        <h2>Perancangan Media Pembelajaran Interaktif (MPI)</h2>
+                        <ul class="goals">
+                            <li>Menerapkan prinsip desain multimedia</li>
+                            <li>Menyusun storyboard MPI dari data Rapor Pendidikan &amp; TKA</li>
+                            <li>Membuat MPI dengan bantuan KA, lalu mempublikasikannya ke Netlify</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="slide" data-bab="5" data-title="Apa itu MPI?">
+                    <div class="slide-inner">
+                        <h2>MPI: murid <em>berinteraksi</em>, bukan hanya menonton</h2>
+                        <p class="lead">Murid memilih, mencoba, menjawab, dan langsung mendapat umpan balik.</p>
+                        <div class="cards c3">
+                            <article class="tile jenis-interaktif"><span class="tile-ic"><span class="icon" aria-hidden="true">touch_app</span></span><h3>Interaktif</h3><p>Materi bertahap dengan navigasi, animasi, dan kuis singkat.</p></article>
+                            <article class="tile jenis-labmaya"><span class="tile-ic"><span class="icon" aria-hidden="true">science</span></span><h3>Lab Maya</h3><p>Simulasi praktik atau eksperimen yang aman diulang.</p></article>
+                            <article class="tile jenis-gim"><span class="tile-ic"><span class="icon" aria-hidden="true">sports_esports</span></span><h3>Gim Edukasi</h3><p>Tantangan, skor, dan level untuk melatih pemahaman.</p></article>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="slide" data-bab="5" data-title="Alur ADDIE">
+                    <div class="slide-inner">
+                        <h2>Alur pengembangan: ADDIE</h2>
+                        <ol class="steps">
+                            <li><strong>Analisis</strong><span>Tujuan pembelajaran, karakter murid, perangkat yang tersedia</span></li>
+                            <li><strong>Desain</strong><span>Alur materi &amp; storyboard</span></li>
+                            <li><strong>Pengembangan</strong><span>Produksi media sesuai storyboard</span></li>
+                            <li><strong>Implementasi</strong><span>Uji coba di kelas</span></li>
+                            <li><strong>Evaluasi</strong><span>Umpan balik murid, lalu revisi</span></li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="slide" data-bab="5" data-title="Prinsip desain multimedia">
+                    <div class="slide-inner">
+                        <h2>Prinsip desain multimedia (Mayer)</h2>
+                        <div class="cards c3">
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">cleaning_services</span></span><h3>Koherensi</h3><p>Buang hiasan, musik, dan teks yang tidak mendukung tujuan.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">highlight</span></span><h3>Penandaan</h3><p>Tonjolkan bagian penting dengan warna, panah, atau huruf tebal.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">view_agenda</span></span><h3>Segmentasi</h3><p>Pecah materi menjadi bagian kecil. Murid yang mengatur tempo.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">join_inner</span></span><h3>Kedekatan</h3><p>Letakkan teks tepat di dekat gambar yang dijelaskannya.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">record_voice_over</span></span><h3>Modalitas</h3><p>Gambar + narasi suara lebih efektif daripada gambar + teks panjang.</p></article>
+                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">chat</span></span><h3>Personalisasi</h3><p>Gunakan bahasa percakapan yang menyapa murid.</p></article>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="slide" data-bab="5" data-title="Storyboard">
+                    <div class="slide-inner">
+                        <div class="sp-head">
+                            <h2>Storyboard: peta sebelum membangun</h2>
+                            <a class="btn btn-secondary" href="assets/template-storyboard-smk.pdf" download="Template Storyboard - SMK.pdf"><span class="icon" aria-hidden="true">download</span>Unduh template</a>
+                        </div>
+                        <p class="lead">Pakai template storyboard SMK: <strong>identitas</strong>, lalu tiap <strong>scene</strong> berisi Visual, Audio, dan Interaktif. Contoh: <em>Simulasi Hukum Ohm</em>.</p>
+                        <dl class="sb-id"><div><dt>Jenjang</dt><dd>SMK</dd></div><div><dt>Fase</dt><dd>E</dd></div><div><dt>Mapel / Elemen</dt><dd>IPAS – Kelistrikan</dd></div><div><dt>Unit / Sub elemen</dt><dd>Hukum Ohm</dd></div><div><dt>Konsentrasi</dt><dd>Teknik Elektronika</dd></div></dl>
+                        <div class="sb-wrap" tabindex="0" role="region" aria-label="Contoh storyboard Hukum Ohm, dapat digulir"><table class="sb sb-4"><thead><tr><th scope="col">Scene</th><th scope="col">Visual</th><th scope="col">Audio</th><th scope="col">Interaktif</th></tr></thead><tbody><tr><th scope="row">1. Pembuka</th><td>Judul + ilustrasi lampu redup</td><td>Narasi: “Mengapa lampu bisa redup?”</td><td>Tombol Mulai</td></tr><tr><th scope="row">2. Konsep</th><td>Diagram rangkaian, rumus V = I × R</td><td>Narasi penjelasan singkat</td><td>Geser slider tegangan; arus &amp; nyala lampu berubah</td></tr><tr><th scope="row">3. Latihan</th><td>3 soal kasus bengkel</td><td>Efek suara benar/salah</td><td>Ketuk jawaban; umpan balik + alasan</td></tr><tr><th scope="row">4. Refleksi</th><td>Ringkasan + skor</td><td>Narasi penutup</td><td>Tombol Ulangi / Selesai</td></tr></tbody></table></div>
                     </div>
                 </section>
 
@@ -730,19 +680,69 @@ Format: bagian Audio dibuat dengan tombol 🔊 yang membacakan narasi memakai We
                     </div>
                 </section>
 
-                <section class="slide" data-bab="5" data-title="Etika &amp; keamanan KA">
+                <section class="slide" data-bab="5" data-title="Alat pembuat MPI">
                     <div class="slide-inner">
-                        <h2>Etika &amp; keamanan memakai KA</h2>
-                        <div class="cards c3">
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">fact_check</span></span><h3>Verifikasi</h3><p>KA bisa keliru atau mengarang fakta. Periksa isi sebelum dipakai.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">lock</span></span><h3>Jaga privasi</h3><p>Jangan masukkan data pribadi murid: nama, NISN, nilai, atau foto.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">visibility</span></span><h3>Transparan</h3><p>Sampaikan bila materi dibuat dengan bantuan KA.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">assignment_turned_in</span></span><h3>Integritas akademik</h3><p>Rancang tugas yang menilai proses dan refleksi, bukan hanya produk akhir.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">person_check</span></span><h3>Guru tetap memutuskan</h3><p>KA membantu, tetapi penilaian dan keputusan pedagogis tetap di tangan guru.</p></article>
-                            <article class="tile"><span class="tile-ic"><span class="icon" aria-hidden="true">eco</span></span><h3>Secukupnya</h3><p>Gunakan KA bila benar-benar menghemat waktu atau meningkatkan mutu.</p></article>
+                        <h2>Alat untuk membuat MPI</h2>
+                        <div class="cards c4 tools">
+                            <a class="tile" href="https://www.canva.com" target="_blank" rel="noopener"><h3>Canva</h3><p>Presentasi &amp; materi interaktif, banyak templat.</p></a>
+                            <a class="tile" href="https://genially.com" target="_blank" rel="noopener"><h3>Genially</h3><p>Konten interaktif, escape room, dan infografik.</p></a>
+                            <a class="tile" href="https://wordwall.net" target="_blank" rel="noopener"><h3>Wordwall</h3><p>Gim kuis cepat: roda acak, mencocokkan, dan lainnya.</p></a>
+                            <a class="tile" href="https://wayground.com" target="_blank" rel="noopener"><h3>Wayground</h3><p>Kuis &amp; pelajaran interaktif (dulu Quizizz).</p></a>
+                            <a class="tile" href="https://phet.colorado.edu/in/" target="_blank" rel="noopener"><h3>PhET</h3><p>Simulasi lab maya sains &amp; matematika siap pakai.</p></a>
+                            <a class="tile" href="https://scratch.mit.edu" target="_blank" rel="noopener"><h3>Scratch</h3><p>Gim &amp; animasi dengan koding blok.</p></a>
+                            <a class="tile" href="https://sites.google.com" target="_blank" rel="noopener"><h3>Google Sites</h3><p>Wadah yang menyatukan materi, video, dan kuis.</p></a>
+                            <article class="tile tile-ai"><h3>KA → HTML</h3><p>Minta Claude, Gemini, atau ChatGPT membuat halaman interaktif, seperti contoh prompt tadi.</p></article>
                         </div>
                     </div>
                 </section>
+
+                <section class="slide" data-bab="5" data-title="Publikasi MPI">
+                    <div class="slide-inner split">
+                        <div>
+                            <h2>Publikasikan MPI Anda</h2>
+                            <ul class="list">
+                                <li><strong>Canva, Genially, Wordwall</strong>: buat tautan bagikan dengan akses <em>siapa saja yang memiliki tautan</em>.</li>
+                                <li><strong>File HTML</strong>: unggah folder ke <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a> dan Anda langsung mendapat alamat <code>https://</code>.</li>
+                                <li>Salin tautan, lalu kirim ke galeri.</li>
+                            </ul>
+                        </div>
+                        <div class="checklist">
+                            <h3>Cek sebelum mengirim</h3>
+                            <ul>
+                                <li><span class="icon" aria-hidden="true">check_circle</span><span>Tautan diawali <code>https://</code></span></li>
+                                <li><span class="icon" aria-hidden="true">check_circle</span>Bisa dibuka tanpa login</li>
+                                <li><span class="icon" aria-hidden="true">check_circle</span>Rapi di HP dan di PID</li>
+                                <li><span class="icon" aria-hidden="true">check_circle</span>Teks bebas salah ketik</li>
+                                <li><span class="icon" aria-hidden="true">check_circle</span>Sumber gambar dicantumkan</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="slide" data-bab="5" data-title="Deploy ke Netlify">
+                    <div class="slide-inner split">
+                        <div>
+                            <h2>Deploy MPI ke Netlify dalam 2 menit</h2>
+                            <ol class="numbered">
+                                <li>Simpan MPI sebagai <code>index.html</code> di <strong>satu folder</strong>, bersama gambar &amp; file pendukungnya.</li>
+                                <li>Buka <strong>app.netlify.com/drop</strong>, lalu <strong>masuk</strong> dengan akun Google.</li>
+                                <li><strong>Seret folder</strong> ke kotak unggah.</li>
+                                <li>Muncul alamat <code>https://….netlify.app</code>. <strong>Buka &amp; uji</strong>.</li>
+                                <li>Salin alamatnya, lalu <strong>kirim ke galeri</strong>.</li>
+                            </ol>
+                        </div>
+                        <div class="checklist">
+                            <h3>Perlu diingat</h3>
+                            <ul>
+                                <li><span class="icon" aria-hidden="true">info</span><span><strong>Masuk akun dulu</strong>. Unggahan tanpa akun bisa terhapus otomatis.</span></li>
+                                <li><span class="icon" aria-hidden="true">check_circle</span><span>Ganti nama: <em>Site configuration → Change site name</em>.</span></li>
+                                <li><span class="icon" aria-hidden="true">check_circle</span><span>Memperbarui: tab <em>Deploys</em>, seret folder lagi. Alamat tetap sama.</span></li>
+                            </ul>
+                            <a class="btn btn-primary" href="https://app.netlify.com/drop" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">open_in_new</span>Buka Netlify Drop</a>
+                        </div>
+                    </div>
+                </section>
+
 
                 <section class="slide s-activity" data-bab="5" data-title="Praktik inti: buat, deploy, kirim">
                     <div class="slide-inner">
