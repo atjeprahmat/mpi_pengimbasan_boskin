@@ -1,0 +1,12 @@
+# Header keamanan Netlify (dibaca otomatis saat folder site diunggah)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/admin.html
+  Cache-Control: no-store
+
+/config.js
+  Cache-Control: no-cache

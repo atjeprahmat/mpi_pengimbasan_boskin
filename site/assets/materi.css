@@ -1,0 +1,1427 @@
+/*
+ * Slide materi workshop. Ukuran huruf mengikuti ukuran area slide
+ * (container query), sehingga otomatis membesar di PID / layar penuh.
+ */
+
+/* ---------- Tata letak halaman ---------- */
+.page-materi {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page-materi main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.page-materi main:focus {
+    outline: none;
+}
+
+.deck-home {
+    display: none !important;
+}
+
+/*
+ * Layar pendek & lebar: PID Android (viewport ±960×540), HP landscape,
+ * proyektor beresolusi rendah. Header situs disembunyikan agar slide lega;
+ * tombol "Galeri" di bilah slide menggantikan navigasinya.
+ */
+@media (max-height: 640px) and (min-aspect-ratio: 4/3) {
+    .page-materi .site-header {
+        display: none;
+    }
+
+    .deck-home {
+        display: inline-flex !important;
+    }
+
+    .deck:fullscreen .deck-home {
+        display: none !important;
+    }
+
+    .deck-bar {
+        min-height: 44px;
+        padding-block: 0;
+    }
+
+    .deck-nav {
+        padding-block: 4px;
+    }
+}
+
+/* Warna aksen per bab */
+.deck,
+.slide,
+[data-bab='0'],
+[data-bab='1'],
+[data-bab='6'] {
+    --accent: var(--primary);
+    --accent-soft: var(--primary-soft);
+    --accent-ink: var(--primary);
+}
+
+[data-bab='2'] {
+    --accent: #712ae2;
+    --accent-soft: #f7edff;
+    --accent-ink: #5a00c6;
+}
+
+[data-bab='3'] {
+    --accent: #a33900;
+    --accent-soft: #ffede7;
+    --accent-ink: #7c2900;
+}
+
+[data-bab='4'] {
+    --accent: #15803d;
+    --accent-soft: #dcfce7;
+    --accent-ink: #14532d;
+}
+
+[data-bab='5'] {
+    --accent: #0e7490;
+    --accent-soft: #dff6fb;
+    --accent-ink: #155e75;
+}
+
+.deck {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    background: var(--canvas);
+}
+
+.deck:fullscreen {
+    width: 100%;
+    height: 100%;
+}
+
+/* Cadangan bila Fullscreen API tidak tersedia (mis. Safari iPhone) */
+.deck.is-fs {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+}
+
+/* ---------- Bilah atas ---------- */
+.deck-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 52px;
+    padding: 4px 8px 4px 16px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--card);
+}
+
+.deck-chapter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+.deck-chapter span:last-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.deck-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: background-color 200ms;
+}
+
+.deck-tools {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.deck-count {
+    padding-inline: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+}
+
+/* ---------- Navigasi bawah ---------- */
+.deck-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--card);
+}
+
+.nav-btn {
+    min-width: 56px;
+    min-height: 48px;
+}
+
+.nav-btn .icon {
+    font-size: 24px;
+}
+
+.progress-bab {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+}
+
+.progress-bab > span {
+    position: relative;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--line-soft);
+}
+
+.progress-bab > span > i {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(var(--fill, 0));
+    transition: transform 250ms var(--ease-enter);
+}
+
+/* ---------- Panggung & slide ---------- */
+.stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    container-type: size;
+    touch-action: pan-y pinch-zoom;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(14px, min(4cqi, 6cqh), 72px) clamp(16px, 5cqi, 96px);
+    font-size: clamp(1rem, 0.4rem + min(1.05cqi, 1.9cqh), 2.25rem);
+    line-height: 1.45;
+    color: var(--ink);
+}
+
+.slide-inner {
+    width: 100%;
+    max-width: 62em;
+    margin: auto;
+}
+
+.slide.enter-next {
+    animation: slide-next 320ms var(--ease-enter);
+}
+
+.slide.enter-prev {
+    animation: slide-prev 320ms var(--ease-enter);
+}
+
+@keyframes slide-next {
+    from { opacity: 0; transform: translateX(32px); }
+}
+
+@keyframes slide-prev {
+    from { opacity: 0; transform: translateX(-32px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.enter-next,
+    .slide.enter-prev {
+        animation: none;
+    }
+}
+
+/* ---------- Tipografi slide ---------- */
+.slide h1,
+.slide .h1 {
+    font-size: 2.3em;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+}
+
+.slide h2 {
+    font-size: 1.6em;
+    line-height: 1.2;
+    margin-bottom: 0.6em;
+}
+
+.slide h2 em,
+.slide h1 em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.slide h3 {
+    font-size: 1.02em;
+    line-height: 1.3;
+}
+
+.slide p + p {
+    margin-top: 0.6em;
+}
+
+.slide .lead {
+    max-width: 46em;
+    font-size: 1.1em;
+    color: var(--ink-2);
+}
+
+.slide .lead + * {
+    margin-top: 1em;
+}
+
+.slide .eyebrow {
+    margin-bottom: 1em;
+    font-size: 0.75em;
+}
+
+.slide code {
+    padding: 0.05em 0.3em;
+    border-radius: 4px;
+    background: var(--subtle);
+    font-size: 0.9em;
+}
+
+.slide a:not(.btn):not(.tile) {
+    color: var(--accent-ink);
+    font-weight: 600;
+}
+
+.slide .icon {
+    font-size: 1.25em;
+}
+
+.split {
+    display: grid;
+    gap: 1.5em;
+    align-items: center;
+}
+
+@container (min-width: 760px) {
+    .split {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 2.5em;
+    }
+}
+
+/* ---------- Slide judul & penutup ---------- */
+.s-title {
+    background:
+        radial-gradient(60cqi 60cqh at 100% 0%, var(--primary-soft), transparent 70%),
+        var(--canvas);
+}
+
+.s-title h1 + .lead,
+.s-title .h1 + * {
+    margin-top: 0.6em;
+}
+
+.agenda {
+    display: grid;
+    gap: 0.5em;
+    margin: 1.4em 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@container (min-width: 760px) {
+    .agenda {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.agenda button {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.55em 0.8em;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+    font-size: 0.95em;
+    font-weight: 600;
+    text-align: left;
+    box-shadow: var(--shadow);
+    transition: border-color 150ms, box-shadow 150ms, transform 150ms;
+}
+
+.agenda button:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lift);
+}
+
+.agenda .num {
+    display: inline-grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+}
+
+.agenda li:nth-child(2) .num { background: #712ae2; }
+.agenda li:nth-child(3) .num { background: #a33900; }
+.agenda li:nth-child(4) .num { background: #15803d; }
+.agenda li:nth-child(5) .num { background: #0e7490; }
+
+.hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 1.4em;
+    font-size: 0.8em;
+    color: var(--ink-3);
+}
+
+.slide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-top: 1.4em;
+}
+
+.slide .btn {
+    min-height: 48px;
+    font-size: max(0.875rem, 0.8em);
+}
+
+/* ---------- Sampul bab ---------- */
+.s-cover {
+    position: absolute;
+    background: var(--accent);
+    color: #fff;
+}
+
+.s-cover .slide-inner {
+    position: relative;
+}
+
+.cover-num {
+    position: absolute;
+    top: -0.35em;
+    right: 0;
+    font-size: 6em;
+    font-weight: 600;
+    line-height: 1;
+    color: rgb(255 255 255 / 0.16);
+    pointer-events: none;
+}
+
+.cover-kicker {
+    margin-bottom: 0.4em;
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.85);
+}
+
+.s-cover h2 {
+    max-width: 18em;
+    font-size: 2.1em;
+    line-height: 1.15;
+}
+
+.goals {
+    display: grid;
+    gap: 0.5em;
+    margin: 1.4em 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.goals li {
+    display: flex;
+    gap: 0.6em;
+    font-size: 1.05em;
+}
+
+.goals li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0.55em;
+    height: 0.55em;
+    margin-top: 0.42em;
+    border-radius: 2px;
+    background: #fff;
+}
+
+/* ---------- Slide aktivitas ---------- */
+.s-activity {
+    background:
+        linear-gradient(var(--accent-soft), var(--accent-soft)) left / 0.5em 100% no-repeat,
+        var(--canvas);
+}
+
+.badge-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-bottom: 0.8em;
+    padding: 0.3em 0.8em;
+    border-radius: 999px;
+    background: var(--accent);
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* ---------- Kartu ---------- */
+.cards {
+    display: grid;
+    gap: 0.75em;
+}
+
+@container (min-width: 520px) {
+    .cards.c2,
+    .cards.c3,
+    .cards.c4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@container (min-width: 900px) {
+    .cards.c3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cards.c4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.tile {
+    display: block;
+    padding: 0.9em 1em;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+}
+
+.tile p {
+    margin-top: 0.3em;
+    font-size: 0.86em;
+    color: var(--ink-2);
+}
+
+.tile-ic {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    margin-bottom: 0.55em;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+}
+
+.tile.jenis-interaktif .tile-ic { background: var(--interaktif-soft); color: var(--interaktif); }
+.tile.jenis-labmaya .tile-ic { background: var(--labmaya-soft); color: var(--labmaya-ink); }
+.tile.jenis-gim .tile-ic { background: var(--gim-soft); color: var(--gim-ink); }
+
+.tile.jenis-interaktif { border-top: 4px solid var(--interaktif); }
+.tile.jenis-labmaya { border-top: 4px solid var(--labmaya); }
+.tile.jenis-gim { border-top: 4px solid var(--gim); }
+
+a.tile {
+    position: relative;
+    transition: border-color 150ms, box-shadow 150ms;
+}
+
+a.tile h3::after {
+    content: ' ↗';
+    color: var(--accent);
+}
+
+a.tile:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+}
+
+.tile-ai {
+    border-style: dashed;
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* ---------- Daftar ---------- */
+.list {
+    display: grid;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list li {
+    position: relative;
+    padding-left: 1.2em;
+}
+
+.list li::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.numbered {
+    display: grid;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: n;
+}
+
+.numbered li {
+    position: relative;
+    min-height: 1.8em;
+    padding-left: 2.5em;
+    padding-top: 0.15em;
+    counter-increment: n;
+}
+
+.numbered li::before {
+    content: counter(n);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.8em;
+    height: 1.8em;
+    border-radius: 50%;
+    background: var(--accent);
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #fff;
+}
+
+.steps {
+    display: grid;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: s;
+}
+
+@container (min-width: 760px) {
+    .steps {
+        grid-auto-columns: 1fr;
+        grid-auto-flow: column;
+    }
+}
+
+.steps li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    padding: 0.8em 0.9em;
+    border: 1px solid var(--line-soft);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--card);
+    counter-increment: s;
+}
+
+.steps li::before {
+    content: counter(s);
+    font-size: 0.75em;
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+.steps strong {
+    font-size: 1.05em;
+}
+
+.steps span {
+    font-size: 0.86em;
+    color: var(--ink-2);
+}
+
+.steps.big strong {
+    font-size: 1.25em;
+}
+
+.steps.big span {
+    font-size: 0.95em;
+}
+
+.steps + .note,
+.cards + .note,
+.chips-grid + .note,
+.legend + .note {
+    margin-top: 1.1em;
+}
+
+.prompt + .steps {
+    margin-top: 1em;
+}
+
+.note {
+    display: flex;
+    gap: 0.6em;
+    max-width: 52em;
+    padding: 0.7em 0.9em;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    font-size: 0.86em;
+    color: var(--ink);
+}
+
+.note .icon {
+    color: var(--accent-ink);
+}
+
+* + .note {
+    margin-top: 1em;
+}
+
+/* Perbandingan dulu → kini */
+.compare {
+    display: grid;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+    overflow: hidden;
+}
+
+.compare > div {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+}
+
+.compare > div + div {
+    border-top: 1px solid var(--line-soft);
+}
+
+.compare span {
+    padding: 0.6em 0.9em;
+}
+
+.compare span + span {
+    position: relative;
+    border-left: 1px solid var(--line-soft);
+    font-weight: 600;
+}
+
+.compare > div:not(.compare-head) span:first-child {
+    color: var(--ink-3);
+}
+
+.compare-head span {
+    background: var(--subtle);
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2) !important;
+}
+
+.compare-head span + span {
+    background: var(--accent);
+    color: #fff !important;
+}
+
+/* 8 dimensi */
+.chips-grid {
+    display: grid;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@container (min-width: 520px) {
+    .chips-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@container (min-width: 900px) {
+    .chips-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.chips-grid li {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 3em;
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.chips-grid .icon {
+    color: var(--accent);
+}
+
+/* SAMR bertingkat */
+.ladder {
+    display: grid;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ladder li {
+    display: grid;
+    gap: 0.15em;
+    padding: 0.7em 0.9em;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-soft);
+    background: var(--card);
+}
+
+.ladder li span {
+    font-size: 0.9em;
+    color: var(--ink-2);
+}
+
+.ladder em {
+    font-style: normal;
+    color: var(--ink);
+}
+
+.ladder li:nth-child(1) { border-left: 6px solid #9bb2ef; }
+.ladder li:nth-child(2) { border-left: 6px solid #5f84e2; }
+.ladder li:nth-child(3) { border-left: 6px solid #2a5bd6; }
+.ladder li:nth-child(4) { border-left: 6px solid var(--primary); }
+
+@container (min-width: 760px) {
+    .ladder li:nth-child(2) { margin-left: 3%; }
+    .ladder li:nth-child(3) { margin-left: 6%; }
+    .ladder li:nth-child(4) { margin-left: 9%; }
+}
+
+/* Diagram TPACK */
+.venn {
+    position: relative;
+    width: min(100%, 14em);
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.venn .v {
+    position: absolute;
+    display: grid;
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: 0.85em;
+    font-weight: 600;
+    mix-blend-mode: multiply;
+}
+
+.v-t { top: 0; left: 19%; background: #c9d5f8; place-items: start center; padding-top: 18%; }
+.v-p { bottom: 2%; left: 0; background: #e6d4fb; place-items: end start; padding: 0 0 22% 12%; }
+.v-c { bottom: 2%; right: 0; background: #ffd9c7; place-items: end end; padding: 0 12% 22% 0; }
+
+.v-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0.2em 0.5em;
+    border-radius: 6px;
+    background: var(--primary);
+    font-size: 0.75em;
+    font-weight: 600;
+    color: #fff;
+    transform: translate(-50%, -30%);
+}
+
+/* Komponen PID */
+.parts {
+    display: grid;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.parts li {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+    font-size: 0.95em;
+}
+
+.parts .icon {
+    display: grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 1.1em;
+    line-height: 2em;
+    text-align: center;
+}
+
+/* Checklist */
+.checklist {
+    padding: 1em 1.1em;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+.checklist h3 {
+    margin-bottom: 0.6em;
+}
+
+.checklist ul {
+    display: grid;
+    gap: 0.5em;
+    margin: 0 0 0.2em;
+    padding: 0;
+    list-style: none;
+}
+
+.checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    font-size: 0.92em;
+}
+
+.checklist li .icon {
+    color: var(--success);
+}
+
+.checklist .btn {
+    margin-top: 0.8em;
+}
+
+/* Tabel storyboard */
+.sb-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+.sb {
+    width: 100%;
+    min-width: 36em;
+    border-collapse: collapse;
+    font-size: 0.82em;
+}
+
+.sb th,
+.sb td {
+    padding: 0.55em 0.75em;
+    border-bottom: 1px solid var(--line-soft);
+    text-align: left;
+    vertical-align: top;
+}
+
+.sb thead th {
+    background: var(--accent);
+    font-weight: 600;
+    color: #fff;
+}
+
+.sb tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sb tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.sb-compact {
+    min-width: 0;
+}
+
+.worksheet {
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+.worksheet h3 {
+    padding: 0.6em 0.8em;
+}
+
+.worksheet td {
+    height: 2.6em;
+    border-right: 1px dashed var(--line-soft);
+}
+
+.worksheet td:last-child {
+    border-right: 0;
+}
+
+/* Kotak prompt */
+.prompt {
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.prompt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0.25em 0.4em 0.25em 0.9em;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+.prompt-head .btn {
+    min-height: 44px;
+}
+
+.prompt-body {
+    padding: 0.9em;
+    font-size: 0.98em;
+    line-height: 1.65;
+}
+
+.prompt mark {
+    padding: 0.1em 0.15em;
+    border-radius: 4px;
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.k-peran { background: #dbe4ff; }
+.k-konteks { background: #efdcff; }
+.k-tugas { background: #ffe1d2; }
+.k-format { background: #d4f5df; }
+.k-batas { background: #d2f1f8; }
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+    margin: 0.9em 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.legend .sw {
+    width: 1em;
+    height: 1em;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    border-radius: 4px;
+}
+
+/* ---------- Dialog daftar slide ---------- */
+.toc {
+    width: min(560px, calc(100% - 24px));
+    max-height: min(80dvh, 720px);
+    padding: 0;
+}
+
+.toc-head {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 12px 12px 20px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--card);
+}
+
+#toc-list {
+    padding: 8px 12px 16px;
+}
+
+.toc-group h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 8px 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+}
+
+.toc-group h3::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.toc-group ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.toc-group button {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    text-align: left;
+    font-size: 0.9375rem;
+}
+
+.toc-group button:hover {
+    background: var(--subtle);
+}
+
+.toc-group button[aria-current='true'] {
+    background: var(--accent-soft);
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+.toc-group .n {
+    min-width: 1.6em;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+}
+
+/* Area slide pendek (PID Android, proyektor): rapatkan jarak tanpa mengecilkan huruf */
+@container (max-height: 480px) {
+    .slide h2 {
+        margin-bottom: 0.45em;
+    }
+
+    .cards,
+    .ladder,
+    .chips-grid {
+        gap: 0.5em;
+    }
+
+    .tile {
+        padding: 0.65em 0.9em;
+    }
+
+    .tile-ic {
+        margin-bottom: 0.35em;
+    }
+
+    .ladder li {
+        padding-block: 0.5em;
+    }
+
+    * + .note,
+    .cards + .note {
+        margin-top: 0.7em;
+    }
+}
+
+/* ---------- Agenda 2 jam ---------- */
+.rundown {
+    display: grid;
+    gap: 0.45em;
+    margin: 1em 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@container (min-width: 760px) {
+    .rundown {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(4, auto);
+        column-gap: 0.9em;
+    }
+}
+
+.rundown li {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.45em 0.7em;
+    border: 1px solid var(--line-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--card);
+    font-size: 0.95em;
+}
+
+.rundown .rt {
+    min-width: 2.6em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-ink);
+}
+
+.rundown .rundown-main {
+    background: var(--accent-soft);
+}
+
+/* Durasi per langkah praktik */
+.numbered .dur {
+    display: inline-block;
+    margin-left: 0.3em;
+    padding: 0 0.45em;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 0.8em;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+@container (max-height: 480px) {
+    .numbered,
+    .rundown {
+        gap: 0.4em;
+    }
+
+    .badge-time {
+        margin-bottom: 0.5em;
+    }
+
+    .slide-actions {
+        margin-top: 0.9em;
+    }
+}
+
+/* ---------- Storyboard (template SMK) & prompt per jenis MPI ---------- */
+.sp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em 1em;
+    margin-bottom: 0.6em;
+}
+
+.sp-head h2 {
+    margin-bottom: 0;
+}
+
+.jenis-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3em 0.8em;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #fff;
+}
+
+.jenis-tag.jenis-interaktif { background: var(--interaktif); }
+.jenis-tag.jenis-labmaya { background: var(--labmaya); }
+.jenis-tag.jenis-gim { background: var(--gim); }
+
+.sp-switch {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--subtle);
+}
+
+.sp-switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 44px;
+    padding: 0 0.9em;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font-size: max(0.875rem, 0.8em);
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+.sp-switch button[aria-pressed='true'] {
+    background: var(--card);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+}
+
+.sp-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3em 0.7em;
+    min-width: 0;
+}
+
+.s-prompt .sp-title h2 {
+    margin-bottom: 0;
+}
+
+/* Layar >= 600px: panel mengisi sisa ruang dan bergulir sendiri, slide selalu muat.
+   Di HP slide digulir biasa. */
+@container (min-width: 600px) {
+    .s-prompt .slide-inner {
+        display: flex;
+        flex-direction: column;
+        max-height: 100%;
+    }
+
+    .s-prompt .sp-panel:not([hidden]),
+    .s-prompt .prompt {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .s-prompt .sp-panel .sb-wrap {
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .s-prompt .prompt-body.multi {
+        flex: 1 1 auto;
+        min-height: 6em;
+        max-height: none;
+    }
+}
+
+/* Identitas storyboard */
+.sb-id {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 0.5em;
+    margin: 0 0 0.7em;
+    font-size: 0.8em;
+}
+
+.sb-id div {
+    display: flex;
+    gap: 0.35em;
+    padding: 0.25em 0.6em;
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    background: var(--card);
+}
+
+.sb-id dt {
+    color: var(--ink-3);
+}
+
+.sb-id dt::after {
+    content: ':';
+}
+
+.sb-id dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.sb-4 {
+    min-width: 40em;
+}
+
+.sb-4 tbody th {
+    white-space: normal;
+    min-width: 6.5em;
+}
+
+/* Isian yang harus diganti guru */
+mark.ph {
+    padding: 0 0.15em;
+    border-radius: 4px;
+    background: #fde68a;
+    color: var(--ink);
+}
+
+.prompt-head mark.ph {
+    font-weight: 600;
+}
+
+.prompt-body.multi {
+    max-height: max(9em, calc(100cqh - 13em));
+    overflow-y: auto;
+    white-space: pre-line;
+    font-size: 0.86em;
+    line-height: 1.55;
+}
+
+@container (max-height: 480px) {
+    .sb-id {
+        margin-bottom: 0.5em;
+        font-size: 0.74em;
+    }
+
+    .sb-4 {
+        font-size: 0.76em;
+    }
+
+    .sb th,
+    .sb td {
+        padding-block: 0.4em;
+    }
+}

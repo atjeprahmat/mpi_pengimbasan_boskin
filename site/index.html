@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galeri Karya MPI Guru SMK Kota Bogor</title>
+    <meta name="description" content="Galeri Media Pembelajaran Interaktif (MPI) karya guru SMK Kota Bogor, hasil Workshop Penguatan Digitalisasi Sekolah 2026.">
+    <meta name="theme-color" content="#0037b0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=apps,cast_for_education,cloud_off,collections_bookmark,expand_more,filter_alt_off,info,person,play_circle,refresh,school,science,search,search_off,slideshow,sports_esports,touch_app,upload&display=block">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a href="#konten" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true"><span class="icon fill">cast_for_education</span></span>
+                <span class="brand-text">
+                    <span class="brand-title">Galeri MPI Guru</span>
+                    <span class="brand-sub">SMK Kota Bogor · Digitalisasi Sekolah</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Menu utama">
+                <a href="index.html" aria-current="page"><span class="icon" aria-hidden="true">collections_bookmark</span>Galeri</a>
+                <a href="kirim.html"><span class="icon" aria-hidden="true">upload</span>Kirim Karya</a>
+                <a href="materi.html"><span class="icon" aria-hidden="true">slideshow</span>Materi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="konten" tabindex="-1">
+        <section class="hero">
+            <div class="container">
+                <div>
+                    <span class="eyebrow"><span class="icon" aria-hidden="true">school</span>Workshop Penguatan Digitalisasi Sekolah · 2026</span>
+                    <h1>Galeri Karya MPI Guru SMK Kota Bogor</h1>
+                    <p class="hero-lead">Media Pembelajaran Interaktif buatan Bapak/Ibu guru: modul interaktif, simulasi lab maya, dan gim edukasi yang siap dipakai di kelas maupun untuk belajar mandiri.</p>
+                </div>
+                <div class="stats" aria-label="Ringkasan galeri">
+                    <div class="stat"><strong id="stat-karya">–</strong><span>Karya MPI</span></div>
+                    <div class="stat"><strong id="stat-guru">–</strong><span>Guru</span></div>
+                    <div class="stat"><strong id="stat-sekolah">–</strong><span>Sekolah</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container catalog" aria-labelledby="judul-katalog">
+            <h2 id="judul-katalog" class="sr-only">Katalog karya MPI</h2>
+
+            <div class="card filters" role="search">
+                <div class="filters-row">
+                    <div class="search">
+                        <label for="q" class="sr-only">Cari judul, guru, sekolah, atau topik</label>
+                        <span class="icon" aria-hidden="true">search</span>
+                        <input id="q" type="search" class="field" placeholder="Cari judul, guru, sekolah, atau topik..." autocomplete="off">
+                    </div>
+                    <div class="segmented" role="group" aria-label="Pilih kelas">
+                        <button type="button" data-kelas="" aria-pressed="true">Semua</button>
+                        <button type="button" data-kelas="X">X</button>
+                        <button type="button" data-kelas="XI">XI</button>
+                        <button type="button" data-kelas="XII">XII</button>
+                    </div>
+                    <div>
+                        <label for="f-mapel" class="sr-only">Mata pelajaran</label>
+                        <select id="f-mapel" class="field"><option value="">Semua Mata Pelajaran</option></select>
+                    </div>
+                    <div>
+                        <label for="f-sekolah" class="sr-only">Sekolah</label>
+                        <select id="f-sekolah" class="field"><option value="">Semua Sekolah</option></select>
+                    </div>
+                </div>
+                <div class="filters-foot">
+                    <div class="chips" role="group" aria-label="Jenis media">
+                        <button type="button" class="chip" data-jenis="" aria-pressed="true"><span class="icon" aria-hidden="true">apps</span>Semua<span class="count">0</span></button>
+                        <button type="button" class="chip jenis-interaktif" data-jenis="Interaktif" aria-pressed="false"><span class="icon" aria-hidden="true">touch_app</span>Interaktif<span class="count">0</span></button>
+                        <button type="button" class="chip jenis-labmaya" data-jenis="Lab Maya" aria-pressed="false"><span class="icon" aria-hidden="true">science</span>Lab Maya<span class="count">0</span></button>
+                        <button type="button" class="chip jenis-gim" data-jenis="Gim Edukasi" aria-pressed="false"><span class="icon" aria-hidden="true">sports_esports</span>Gim Edukasi<span class="count">0</span></button>
+                    </div>
+                    <div class="result-bar">
+                        <p id="result" aria-live="polite">Memuat karya…</p>
+                        <button type="button" id="reset" class="btn btn-ghost" hidden><span class="icon" aria-hidden="true">filter_alt_off</span>Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="grid" aria-hidden="true">
+                <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+            </div>
+
+            <div id="error" class="card" hidden>
+                <div class="empty">
+                    <span class="empty-icon"><span class="icon" aria-hidden="true">cloud_off</span></span>
+                    <h3>Galeri belum bisa dimuat</h3>
+                    <p id="error-text"></p>
+                    <button type="button" id="retry" class="btn btn-primary"><span class="icon" aria-hidden="true">refresh</span>Coba lagi</button>
+                </div>
+            </div>
+
+            <ul id="list" class="grid" role="list" hidden></ul>
+
+            <div id="empty" class="card" hidden>
+                <div class="empty">
+                    <span class="empty-icon"><span class="icon" aria-hidden="true">search_off</span></span>
+                    <h3>Karya belum ditemukan</h3>
+                    <p>Coba kata kunci lain, atau pilih ulang kelas, jenis, mata pelajaran, dan sekolah.</p>
+                    <button type="button" id="empty-reset" class="btn btn-primary"><span class="icon" aria-hidden="true">filter_alt_off</span>Reset semua filter</button>
+                </div>
+            </div>
+
+            <div id="none" class="card" hidden>
+                <div class="empty">
+                    <span class="empty-icon"><span class="icon" aria-hidden="true">collections_bookmark</span></span>
+                    <h3>Belum ada karya di galeri</h3>
+                    <p>Karya MPI dari peserta workshop akan tampil di sini setelah disetujui.</p>
+                    <a href="kirim.html" class="btn btn-primary"><span class="icon" aria-hidden="true">upload</span>Kirim karya pertama</a>
+                </div>
+            </div>
+
+            <div id="more" class="more" hidden>
+                <p id="more-text"></p>
+                <div class="progress" aria-hidden="true"><span id="more-bar"></span></div>
+                <button type="button" id="more-btn" class="btn btn-secondary"><span id="more-btn-text"></span><span class="icon" aria-hidden="true">expand_more</span></button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Workshop Penguatan Digitalisasi Sekolah · SMK Kota Bogor 2026</p>
+            <p>Guru peserta? <a href="kirim.html">Kirim karya MPI</a> · <a href="admin.html">Admin</a></p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="assets/common.js"></script>
+    <script src="assets/galeri.js"></script>
+</body>
+</html>
